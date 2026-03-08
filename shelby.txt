@@ -1,0 +1,87 @@
+decentralized-video-stream/
+│
+├── server.js
+├── package.json
+├── uploads/
+│
+├── public/
+│   ├── index.html
+│   ├── upload.html
+│   └── app.js
+│
+└── README.md
+
+{
+  "name": "decentralized-video-stream",
+  "version": "1.0.0",
+  "description": "Simple decentralized video streaming using IPFS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "multer": "^1.4.5",
+    "ipfs-http-client": "^60.0.0",
+    "cors": "^2.8.5"
+  }
+}<!DOCTYPE html>
+<html>
+<head>
+<title>Upload Video</title>
+</head>
+
+<body>
+
+<h2>Upload Video to IPFS</h2>
+
+<input type="file" id="file">
+
+<button onclick="upload()">Upload</button>
+
+<p id="result"></p>
+
+<script>
+
+async function upload(){
+
+const file = document.getElementById("file").files[0]
+
+const formData = new FormData()
+
+formData.append("video", file)
+
+const res = await fetch("http://localhost:3000/upload", {
+method: "POST",
+body: formData
+})
+
+const data = await res.json()
+
+document.getElementById("result").innerText =
+"Video URL: " + data.url
+
+}
+
+</script>
+
+</body>
+</html>
+# Decentralized Video Streaming
+
+Simple decentralized video streaming platform using IPFS.
+
+Features
+- Upload videos to IPFS
+- Stream videos via IPFS gateway
+- Node.js backend
+- Simple frontend
+
+Run project
+
+npm install
+node server.js
+
+Open
+
+http://localhost:3000/upload.html
